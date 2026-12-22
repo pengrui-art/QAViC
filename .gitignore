@@ -53,6 +53,7 @@ outputs/*.md
 /data/MME/
 /QACR-TF/runs/
 /QACR-TF/selection.json
+/QACR-TF/scores.csv
 
 # Generated process state, console output and Python caches
 *.log

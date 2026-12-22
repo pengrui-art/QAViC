@@ -1,6 +1,6 @@
 # Query-Adaptive Compute Routing (QACR)
 
-This guide covers the original learned routers. See [QAViC](README.md) for the training-free implementation. The [earlier repository snapshot](https://github.com/pengrui-art/QACR/tree/62d4a0faf11c1d991ca812565a05f708a12a7272) includes the archived training logs.
+This guide covers the original learned routers. See [QAViC](README.md) for the training-free implementation. The [earlier repository snapshot](https://github.com/pengrui-art/QAViC/tree/62d4a0faf11c1d991ca812565a05f708a12a7272) includes the archived training logs.
 
 QACR is a query-conditioned compute allocation framework for MLLMs. It routes visual tokens to
 `skip / shallow / deep` paths under explicit compute budget constraints, and supports both

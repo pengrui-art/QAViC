@@ -83,8 +83,28 @@ On May 9, the following evaluations used batch size 1, four shards and order-ind
 
 ## Rebuild the figures
 
+From this directory, run the following with NumPy and Matplotlib installed. The scripts use the recorded files and run on CPU.
+
 ```bash
-python scripts/figures.py
+python scripts/figures.py --pdf-dir assets
 ```
 
-This redraws the synthetic chart, the selection grids from [recorded indices](results/demo.json) and both retention curves. To collect fresh indices, run `python demo.py --output selection.json`. The demo defaults to the 4B checkpoint and the included chart. GPU kernels and library versions can affect the exact ranking.
+The [workshop scene](assets/workshop.png) was generated with OpenAI image generation for this demonstration. The model ran twice on this image using greedy decoding, the exact image mask and the same short-answer prompt template as the original chart demo. The illustration is separate from the seven benchmark datasets.
+
+- **Selection.** The [trace](results/demo.json) records zero-based indices in the 32 × 48 image grid. Shared positions appear dark gray, dropped positions light gray, and positions exclusive to a question red or blue.
+- **Scoring.** The [CSV](results/scores.csv) contains normalized signals, weights, gate values and the combined score. Question indices follow the JSON order. The plotting script recomputes each score and checks the top 460 indices for both questions before rendering. The masks show selection decisions and do not measure causal influence on the answer.
+- **Retention.** The [report script](scripts/report.py) reads both benchmark CSVs. The heatmap uses the same unrounded per-task ratios as the curves.
+
+To collect new outputs without overwriting the published data, use the following commands. GPU kernels and library versions can affect the exact ranking.
+
+```bash
+python demo.py --output selection.json --scores scores.csv
+```
+
+The [original chart](assets/months.png) and its [recorded outputs](results/months.json) are also available. To repeat that example, run the following.
+
+```bash
+python demo.py --image assets/months.png \
+  --question "Which month has the highest value?" \
+  --question "What is the value for May?"
+```
