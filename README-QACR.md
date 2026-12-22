@@ -1,6 +1,6 @@
 # Query-Adaptive Compute Routing (QACR)
 
-This guide covers the original learned routers. See [QAViC](README.md) for the training-free implementation. The [earlier repository snapshot](https://github.com/pengrui-art/QAViC/tree/62d4a0faf11c1d991ca812565a05f708a12a7272) includes the archived training logs.
+This guide covers the original learned routers. See [QAViC](README.md) for the training-free implementation. The [training logs](https://github.com/pengrui-art/QAViC/tree/62d4a0faf11c1d991ca812565a05f708a12a7272/logs) are archived separately.
 
 QACR is a query-conditioned compute allocation framework for MLLMs. It routes visual tokens to
 `skip / shallow / deep` paths under explicit compute budget constraints, and supports both
@@ -20,7 +20,6 @@ qacr/
   routing/          # routers: depth, attention, soft/hard utilities
   vision/           # multipath execution and vision-side modules
 scripts/            # train/eval/profile/export utilities
-Docx/               # plan table and experiment reports
 outputs/            # generated figures/tables/json summaries
 ```
 
@@ -156,7 +155,6 @@ vlm = AutoModelForImageTextToText.from_pretrained(base_model_id, trust_remote_co
 
 ## Notes
 
-- For strict reproducibility, keep model path and benchmark settings consistent with `Docx/项目代码计划表.md`.
 - Some scripts assume local Qwen model weights under `Model/`.
 - `outputs/` is git-ignored for large generated artifacts.
 

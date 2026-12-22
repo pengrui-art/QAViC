@@ -60,3 +60,6 @@ outputs/*.md
 *.pid
 /logs/**/*.out
 /nohup*.out
+
+# Local research notes
+/Docx/
