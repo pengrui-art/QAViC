@@ -1,0 +1,13 @@
+accelerate==1.13.0
+av==17.0.0
+datasets==4.8.4
+matplotlib==3.10.8
+numpy==2.4.3
+pandas==3.0.1
+pillow==12.1.1
+pyarrow==23.0.1
+qwen-vl-utils==0.0.14
+torch==2.11.0
+torchvision==0.26.0
+tqdm==4.67.3
+transformers==5.4.0

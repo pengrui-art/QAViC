@@ -1,163 +1,56 @@
-# Query-Adaptive Compute Routing (QACR)
+# QAViC · Query-Adaptive Visual Token Compression
 
-QACR is a query-conditioned compute allocation framework for MLLMs. It routes visual tokens to
-`skip / shallow / deep` paths under explicit compute budget constraints, and supports both
-depth-only routing and attention-level routing variants.
+**Which image tokens should a model keep when the question changes?** QAViC uses the current prompt to rank tokens during prefill. It shortens the sequence for the remaining language layers without training a router or loading an extra checkpoint.
 
-## Highlights
+[Run the demo](#run-the-demo) · [Benchmark results](#benchmark-results) · [Evaluation guide](QACR-TF/README.md) · [All scores](QACR-TF/results/README.md) · [Earlier QACR work](README-QACR.md)
 
-- Query-adaptive token routing with budget regularization.
-- Soft-to-hard routing training and conditional execution profiling.
-- Unified comparison scripts for LowRes, TokenPruning, ImageOnly, and QACR variants.
-- Reproducible Phase-based experimental pipeline under `scripts/`.
+![Two questions about a bar chart. The model answers Mar and 34, keeping 128 shared tokens and 34 unique tokens per question.](QACR-TF/assets/selection.png)
 
-## Repository Structure
+Each grid shows the **162 of 540 image tokens** kept for one question. Navy marks shared positions, teal and orange mark positions unique to each question, and light gray marks dropped positions. The grids come from [two recorded model runs](QACR-TF/results/demo.json) on the [same chart](QACR-TF/assets/months.png). The grids record selection decisions. They do not measure each token’s influence on the answer.
 
-```text
-qacr/
-  routing/          # routers: depth, attention, soft/hard utilities
-  vision/           # multipath execution and vision-side modules
-scripts/            # train/eval/profile/export utilities
-Docx/               # plan table and experiment reports
-outputs/            # generated figures/tables/json summaries
-```
+## Run the demo
 
-## Environment Setup
-
-### Option A: One-click setup (recommended)
+Use Python 3.12 and a CUDA GPU. The first run downloads the Qwen3.5-4B weights unless you provide a local checkpoint. The example image is included.
 
 ```bash
-bash scripts/setup_env.sh qacr
+git clone --depth 1 https://github.com/pengrui-art/QACR.git
+cd QACR/QACR-TF
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python demo.py --output selection.json
 ```
 
-### Option B: Manual setup
+The recorded answers were **Mar** for the highest month and **34** for May. To try your own chart, run the following from the same directory.
 
 ```bash
-conda create -n qacr python=3.10 -y
-conda activate qacr
-pip install --upgrade pip
-pip install -r requirements.txt
+python demo.py --model /path/to/Qwen3.5-4B --image chart.png \
+  --question "Which category has the largest value?" --keep 0.30
 ```
 
-## One-click Run Entrypoint
+## How it works
 
-Use `scripts/run_one_click.sh` for common actions:
+1. **Choose a layer.** On Qwen3.5-4B, the depth policy picks full-attention layer 19 of 32 (zero-based). The 0.8B policy uses layer 3 or 7 depending on the budget.
+2. **Rank candidates.** Combine a query–key attention proxy with cosine similarity to the mean of the final prompt states. The 4B configuration adjusts the contribution of similarity for each example.
+3. **Shorten the sequence.** Keep the highest-ranked candidates and all protected positions, then continue inference in sequence order.
 
-```bash
-# Inference smoke
-bash scripts/run_one_click.sh infer
+The [implementation](QACR-TF/qacr/external_sota_patch.py) and command line retain the research name `qacr_tf`. The original learned routing experiments remain available in the [QACR guide](README-QACR.md).
 
-# Query-adaptive budget sweep training
-bash scripts/run_one_click.sh train
+## Benchmark results
 
-# Baseline comparison table
-bash scripts/run_one_click.sh compare
-```
+On **Qwen3.5-4B**, QAViC retained **98.22%** of the full model’s score at a **30% candidate keep target** across seven benchmarks. On **Qwen3.5-0.8B**, the same target retained **74.85%**. The smaller model benefited more from a higher budget.
 
-Optional environment variables:
+![Score retention at 30%, 45% and 68% targets for QAViC, VisionZip, VisPruner and FastV on both model sizes.](QACR-TF/assets/retention.png)
 
-- `MODEL_DIR` (default: `Model/Qwen35-08B`)
-- `IMAGE_PATH` (default: `outputs/demo_phase01.png`)
-- `STEPS` (default: `16`)
-- `BUDGETS` (default: `0.35,0.45,0.60`)
-- `BUDGET` (default: `0.45`)
+| Qwen3.5-4B | GQA | VQAv2 | TextVQA | ChartQA | DocVQA | POPE | MME | Retention |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full | 63.18 | 79.31 | 81.54 | 82.56 | 91.45 | 87.74 | 2286.17 | 100.00% |
+| QAViC 30% | 62.35 | 76.96 | 79.24 | 78.96 | 89.85 | 87.50 | 2309.86 | 98.22% |
+| QAViC 45% | 61.87 | 77.07 | 80.15 | 80.44 | 89.91 | 87.47 | 2300.72 | 98.49% |
+| QAViC 68% | 61.90 | 78.01 | 81.54 | 81.48 | 91.01 | 87.54 | 2246.05 | 98.94% |
 
-## Core Commands (Manual)
+**Reading the numbers.** For each task, divide the compressed score by the full-model score. Retention is the mean of these seven ratios, expressed as a percentage. MME uses native points. The other columns use a 0–100 scale. Scores can fluctuate with sampling and batching.
 
-### 1) Image+Text inference smoke
+**Scope.** These retrospective runs used a heuristic candidate window with a protected prefix and suffix. The demo uses the processor’s exact image mask for visualization. The target describes the fraction kept at the pruning layer. End-to-end latency, memory savings and FLOPs require separate measurements. Batch sizes and sampling settings varied across methods.
 
-```bash
-python scripts/run_qwen35_vl_infer.py \
-  --model Model/Qwen35-08B \
-  --image outputs/demo_phase01.png
-```
-
-### 2) Query-adaptive budget sweep
-
-```bash
-python scripts/train_query_adaptive_budget_sweep.py \
-  --model Model/Qwen35-08B \
-  --image outputs/demo_phase01.png \
-  --budgets 0.35,0.45,0.60 \
-  --steps 20
-```
-
-### 3) Efficiency-performance comparison
-
-```bash
-python scripts/run_efficiency_performance_comparison.py \
-  --model Model/Qwen35-08B \
-  --image outputs/demo_phase01.png \
-  --budget 0.45 \
-  --steps 16
-```
-
-## Hugging Face Checkpoint Workflow
-
-### A. Upload local checkpoints to `TezBaby`
-
-1. Login first:
-
-```bash
-huggingface-cli login
-```
-
-2. Prepare a manifest JSON (example: `scripts/hf_repos_manifest.example.json`) and run:
-
-```bash
-python scripts/upload_hf_weights.py \
-  --manifest scripts/hf_repos_manifest.example.json \
-  --namespace TezBaby
-```
-
-### B. Download checkpoints by budget/router type
-
-```bash
-python scripts/download_hf_weights.py \
-  --budget 0.45 \
-  --router-type depth \
-  --out-dir checkpoints
-```
-
-You can also pass a full `--repo-id` directly.
-
-### C. Load base VLM with `transformers` + local router checkpoint
-
-```python
-import json
-from pathlib import Path
-
-import torch
-from huggingface_hub import snapshot_download
-from transformers import AutoModelForImageTextToText, AutoProcessor
-
-from qacr.routing import AttentionLevelRouter, DepthOnlyRouter
-
-base_model_id = "Qwen/Qwen2.5-VL-7B-Instruct"
-repo_id = "TezBaby/QACR-Qwen35-08B-B0.45"
-
-router_dir = Path(snapshot_download(repo_id=repo_id))
-cfg = json.loads((router_dir / "router_config.json").read_text(encoding="utf-8"))
-
-router_cls = AttentionLevelRouter if cfg["router_type"] == "attention" else DepthOnlyRouter
-router = router_cls(
-    query_dim=cfg["query_dim"],
-    image_dim=cfg["image_dim"],
-    hidden_dim=cfg["hidden_dim"],
-)
-router.load_state_dict(torch.load(router_dir / "router.pt", map_location="cpu"))
-router.eval()
-
-processor = AutoProcessor.from_pretrained(base_model_id, trust_remote_code=True)
-vlm = AutoModelForImageTextToText.from_pretrained(base_model_id, trust_remote_code=True)
-```
-
-## Notes
-
-- For strict reproducibility, keep model path and benchmark settings consistent with `Docx/项目代码计划表.md`.
-- Some scripts assume local Qwen model weights under `Model/`.
-- `outputs/` is git-ignored for large generated artifacts.
-
-## Citation
-
-If this repository is helpful, please cite the upcoming QACR paper once released.
+To check both tables from the repository root with Python alone, run `python QACR-TF/scripts/report.py`. See the [full tables](QACR-TF/results/README.md), [4B data](QACR-TF/results/4b.csv), [0.8B data](QACR-TF/results/08b.csv) and [evaluation protocol](QACR-TF/README.md#evaluation-protocol) for the underlying scores and settings.
