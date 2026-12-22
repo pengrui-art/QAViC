@@ -1,23 +1,0 @@
-2026-04-03 16:34:01,640 INFO Loading VLM from Model/Qwen35-08B ...
-`torch_dtype` is deprecated! Use `dtype` instead!
-The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
-Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  10%|▉         | 47/473 [00:00<00:00, 466.88it/s]Loading weights:  38%|███▊      | 181/473 [00:00<00:00, 959.82it/s]Loading weights:  59%|█████▊    | 277/473 [00:00<00:00, 781.26it/s]Loading weights:  76%|███████▌  | 358/473 [00:00<00:00, 671.13it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 807.59it/s]
-2026-04-03 16:34:04,455 INFO Loading QACR components from checkpoints/qacr_vqav2_b0.45/best.pt ...
-2026-04-03 16:34:04,465 INFO Detected QACR Query-Adaptive model
-2026-04-03 16:34:04,465 INFO Loaded QACR with budget: 0.45
-2026-04-03 16:34:04,492 INFO Override executor_output_alpha = 0.300
-2026-04-03 16:34:04,493 INFO Loading evaluation dataset ...
-2026-04-03 16:34:04,978 INFO Raw dataset loaded: data/textvqa/validation, total=5000
-2026-04-03 16:34:04,990 INFO Loaded 200 samples from data/textvqa/validation (split=eval).
-2026-04-03 16:34:04,990 INFO Starting Evaluation ...
-Eval:   0%|          | 0/50 [00:00<?, ?it/s]Eval:   2%|▏         | 1/50 [00:02<02:10,  2.67s/it]Eval:   4%|▍         | 2/50 [00:04<01:32,  1.93s/it]Eval:   6%|▌         | 3/50 [00:05<01:14,  1.59s/it]Eval:   8%|▊         | 4/50 [00:06<01:07,  1.47s/it]Eval:  10%|█         | 5/50 [00:07<01:01,  1.37s/it]Eval:  12%|█▏        | 6/50 [00:09<00:59,  1.36s/it]Eval:  14%|█▍        | 7/50 [00:10<00:56,  1.31s/it]Eval:  16%|█▌        | 8/50 [00:11<00:54,  1.30s/it]Eval:  18%|█▊        | 9/50 [00:12<00:52,  1.27s/it]Eval:  20%|██        | 10/50 [00:14<00:50,  1.26s/it]Eval:  22%|██▏       | 11/50 [00:15<00:51,  1.31s/it]Eval:  24%|██▍       | 12/50 [00:16<00:47,  1.25s/it]Eval:  26%|██▌       | 13/50 [00:17<00:47,  1.29s/it]Eval:  28%|██▊       | 14/50 [00:19<00:49,  1.39s/it]Eval:  30%|███       | 15/50 [00:20<00:44,  1.28s/it]Eval:  32%|███▏      | 16/50 [00:21<00:43,  1.29s/it]Eval:  34%|███▍      | 17/50 [00:22<00:40,  1.21s/it]Eval:  36%|███▌      | 18/50 [00:24<00:38,  1.20s/it]Eval:  38%|███▊      | 19/50 [00:25<00:38,  1.23s/it]Eval:  40%|████      | 20/50 [00:26<00:34,  1.16s/it]Eval:  42%|████▏     | 21/50 [00:27<00:35,  1.23s/it]Eval:  44%|████▍     | 22/50 [00:29<00:35,  1.26s/it]Eval:  46%|████▌     | 23/50 [00:30<00:31,  1.18s/it]Eval:  48%|████▊     | 24/50 [00:31<00:29,  1.14s/it]Eval:  50%|█████     | 25/50 [00:32<00:30,  1.20s/it]Eval:  52%|█████▏    | 26/50 [00:33<00:27,  1.16s/it]Eval:  54%|█████▍    | 27/50 [00:34<00:24,  1.08s/it]Eval:  56%|█████▌    | 28/50 [00:35<00:24,  1.12s/it]Eval:  58%|█████▊    | 29/50 [00:37<00:26,  1.28s/it]Eval:  60%|██████    | 30/50 [00:38<00:25,  1.29s/it]Eval:  62%|██████▏   | 31/50 [00:39<00:22,  1.18s/it]Eval:  64%|██████▍   | 32/50 [00:40<00:20,  1.11s/it]Eval:  66%|██████▌   | 33/50 [00:41<00:18,  1.09s/it]Eval:  68%|██████▊   | 34/50 [00:42<00:16,  1.06s/it]Eval:  70%|███████   | 35/50 [00:43<00:17,  1.16s/it]Eval:  72%|███████▏  | 36/50 [00:45<00:16,  1.17s/it]Eval:  74%|███████▍  | 37/50 [00:46<00:14,  1.14s/it]Eval:  76%|███████▌  | 38/50 [00:47<00:13,  1.13s/it]Eval:  78%|███████▊  | 39/50 [00:48<00:12,  1.11s/it]Eval:  80%|████████  | 40/50 [00:49<00:11,  1.13s/it]Eval:  82%|████████▏ | 41/50 [00:50<00:10,  1.20s/it]Eval:  84%|████████▍ | 42/50 [00:52<00:09,  1.24s/it]Eval:  86%|████████▌ | 43/50 [00:53<00:08,  1.27s/it]Eval:  88%|████████▊ | 44/50 [00:54<00:07,  1.29s/it]Eval:  90%|█████████ | 45/50 [00:56<00:06,  1.35s/it]Eval:  92%|█████████▏| 46/50 [00:57<00:05,  1.33s/it]Eval:  94%|█████████▍| 47/50 [00:58<00:03,  1.32s/it]Eval:  96%|█████████▌| 48/50 [00:59<00:02,  1.22s/it]Eval:  98%|█████████▊| 49/50 [01:01<00:01,  1.25s/it]Eval: 100%|██████████| 50/50 [01:02<00:00,  1.23s/it]Eval: 100%|██████████| 50/50 [01:02<00:00,  1.25s/it]
-2026-04-03 16:35:07,471 INFO 
-========== Benchmark Results ==========
-accuracy: 0.2750
-raw_accuracy: 0.2750
-mean_compute: 0.4494
-mean_skip_ratio: 0.1871
-mean_deep_ratio: 0.2537
-total_evaluated: 200.0000
-=======================================
-2026-04-03 16:35:07,474 INFO Saved detailed results to outputs/phase64_ocr_boost/strong_keep016_deep006_textvqa.json

@@ -1,14 +1,0 @@
-2026-04-03 14:39:39,446 INFO Loading VLM from Model/Qwen35-08B ...
-`torch_dtype` is deprecated! Use `dtype` instead!
-The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
-Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  11%|█         | 53/473 [00:00<00:00, 433.55it/s]Loading weights:  31%|███▏      | 148/473 [00:00<00:00, 707.98it/s]Loading weights:  51%|█████▏    | 243/473 [00:00<00:00, 808.84it/s]Loading weights:  92%|█████████▏| 436/473 [00:00<00:00, 1234.80it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1064.07it/s]
-2026-04-03 14:39:42,117 INFO Loading QACR components from checkpoints/qacr_vqav2_b0.35/best.pt ...
-2026-04-03 14:39:42,128 INFO Detected QACR Query-Adaptive model
-2026-04-03 14:39:42,128 INFO Loaded QACR with budget: 0.35
-2026-04-03 14:39:42,155 INFO Override executor_output_alpha = 0.300
-2026-04-03 14:39:42,156 INFO Loading evaluation dataset ...
-2026-04-03 14:39:42,673 INFO Raw dataset loaded: data/textvqa/validation, total=5000
-2026-04-03 14:39:42,673 INFO Loaded 5000 samples from data/textvqa/validation (split=eval).
-2026-04-03 14:39:42,674 INFO Starting Evaluation ...
-Eval:   0%|          | 0/625 [00:00<?, ?it/s]/tmp/tmpmunz21ad: line 3: 1568981 Killed                  python scripts/eval_qacr_benchmark.py --checkpoint-dir checkpoints/qacr_vqav2_b0.35 --model Model/Qwen35-08B --dataset textvqa --local-data-dir data --max-samples 5000 --batch-size 8 --num-workers 12 --prefetch-factor 2 --executor-output-alpha 0.30 --out-file outputs/tmp_eval/phase64_parallel_live/20260403_143900_b035_textvqa_a030.json
-ERROR conda.cli.main_run:execute(127): `conda run python scripts/eval_qacr_benchmark.py --checkpoint-dir checkpoints/qacr_vqav2_b0.35 --model Model/Qwen35-08B --dataset textvqa --local-data-dir data --max-samples 5000 --batch-size 8 --num-workers 12 --prefetch-factor 2 --executor-output-alpha 0.30 --out-file outputs/tmp_eval/phase64_parallel_live/20260403_143900_b035_textvqa_a030.json` failed. (See above for error)

@@ -1,13 +1,0 @@
-2026-04-04 01:08:11,261 INFO Loading VLM from Model/Qwen35-08B ...
-`torch_dtype` is deprecated! Use `dtype` instead!
-The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
-Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 69/473 [00:00<00:00, 689.76it/s]Loading weights:  39%|███▉      | 185/473 [00:00<00:00, 966.06it/s]Loading weights:  64%|██████▎   | 301/473 [00:00<00:00, 1044.94it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1183.01it/s]
-2026-04-04 01:08:13,954 INFO Loading QACR components from checkpoints/qacr_textvqa_phasec_aux_v1/best.pt ...
-2026-04-04 01:08:13,967 INFO Detected QACR Query-Adaptive model
-2026-04-04 01:08:13,967 INFO Loaded QACR with budget: 0.45
-2026-04-04 01:08:13,999 INFO Loading evaluation dataset ...
-2026-04-04 01:08:14,456 INFO Raw dataset loaded: data/DocVQA/validation, total=5349
-2026-04-04 01:08:14,461 INFO Loaded 200 samples from data/DocVQA/validation (split=eval).
-2026-04-04 01:08:14,461 INFO Starting Evaluation ...
-Eval:   0%|          | 0/25 [00:00<?, ?it/s]Eval:   4%|▍         | 1/25 [00:14<05:43, 14.31s/it]/tmp/tmp5_z_i1ym: line 3: 1915526 Killed                  python scripts/eval_qacr_benchmark.py --checkpoint-dir checkpoints/qacr_textvqa_phasec_aux_v1 --model Model/Qwen35-08B --dataset docvqa --local-data-dir data --max-samples 200 --batch-size 8 --num-workers 4 --prefetch-factor 1 --protection-mode checkpoint --out-file outputs/phaseC_transfer/aux_v1_docvqa_200.json
-ERROR conda.cli.main_run:execute(127): `conda run python scripts/eval_qacr_benchmark.py --checkpoint-dir checkpoints/qacr_textvqa_phasec_aux_v1 --model Model/Qwen35-08B --dataset docvqa --local-data-dir data --max-samples 200 --batch-size 8 --num-workers 4 --prefetch-factor 1 --protection-mode checkpoint --out-file outputs/phaseC_transfer/aux_v1_docvqa_200.json` failed. (See above for error)

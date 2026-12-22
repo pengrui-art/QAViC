@@ -1,16 +1,0 @@
-2026-04-03 14:39:39,521 INFO Loading VLM from Model/Qwen35-08B ...
-`torch_dtype` is deprecated! Use `dtype` instead!
-The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
-Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  11%|█         | 53/473 [00:00<00:00, 524.80it/s]Loading weights:  37%|███▋      | 177/473 [00:00<00:00, 939.70it/s]Loading weights:  62%|██████▏   | 292/473 [00:00<00:00, 1033.71it/s]Loading weights:  99%|█████████▊| 466/473 [00:00<00:00, 1273.92it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1151.23it/s]
-2026-04-03 14:39:42,482 INFO Loading QACR components from checkpoints/qacr_vqav2_b0.35/best.pt ...
-2026-04-03 14:39:42,492 INFO Detected QACR Query-Adaptive model
-2026-04-03 14:39:42,493 INFO Loaded QACR with budget: 0.35
-2026-04-03 14:39:42,520 INFO Override executor_output_alpha = 0.300
-2026-04-03 14:39:42,521 INFO Loading evaluation dataset ...
-2026-04-03 14:39:42,990 INFO Raw dataset loaded: data/MMMU/validation, total=900
-2026-04-03 14:39:42,990 INFO Loaded 900 samples from data/MMMU/validation (split=eval).
-2026-04-03 14:39:42,990 INFO Starting Evaluation ...
-Eval:   0%|          | 0/113 [00:00<?, ?it/s]/home/pengr/.conda/envs/qacr/lib/python3.12/site-packages/PIL/Image.py:1034: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
-  warnings.warn(
-/tmp/tmpyokg5thy: line 3: 1568982 Killed                  python scripts/eval_qacr_benchmark.py --checkpoint-dir checkpoints/qacr_vqav2_b0.35 --model Model/Qwen35-08B --dataset mmmu --local-data-dir data --max-samples 900 --batch-size 8 --num-workers 12 --prefetch-factor 2 --executor-output-alpha 0.30 --out-file outputs/tmp_eval/phase64_parallel_live/20260403_143900_b035_mmmu_a030.json
-ERROR conda.cli.main_run:execute(127): `conda run python scripts/eval_qacr_benchmark.py --checkpoint-dir checkpoints/qacr_vqav2_b0.35 --model Model/Qwen35-08B --dataset mmmu --local-data-dir data --max-samples 900 --batch-size 8 --num-workers 12 --prefetch-factor 2 --executor-output-alpha 0.30 --out-file outputs/tmp_eval/phase64_parallel_live/20260403_143900_b035_mmmu_a030.json` failed. (See above for error)

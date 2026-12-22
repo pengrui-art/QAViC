@@ -1,9 +1,0 @@
-[2026-04-03 14:16:29] started pid=1544095 gpu=0 tag=b035_textvqa_a030
-  log: logs/phase64_parallel_wait/20260403_141900_b035_textvqa_a030.log
-  out: outputs/tmp_eval/phase64_parallel_wait/20260403_141900_b035_textvqa_a030.json
-[2026-04-03 14:16:29] started pid=1544103 gpu=2 tag=b060_textvqa_a030
-  log: logs/phase64_parallel_wait/20260403_141900_b060_textvqa_a030.log
-  out: outputs/tmp_eval/phase64_parallel_wait/20260403_141900_b060_textvqa_a030.json
-[2026-04-03 14:16:29] started pid=1544111 gpu=3 tag=b035_mmmu_a030
-  log: logs/phase64_parallel_wait/20260403_141900_b035_mmmu_a030.log
-  out: outputs/tmp_eval/phase64_parallel_wait/20260403_141900_b035_mmmu_a030.json

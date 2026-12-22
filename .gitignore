@@ -47,3 +47,15 @@ outputs/*.md
 
 # MacOS
 .DS_Store
+
+# Local benchmark mirrors and generated QAViC runs
+/data/ChartQA/
+/data/MME/
+/QACR-TF/runs/
+/QACR-TF/selection.json
+
+# Generated process state, console output and Python caches
+*.log
+*.pid
+/logs/**/*.out
+/nohup*.out
